@@ -125,9 +125,10 @@
           <label for="gate-patente">Sua patente</label>
           <select id="gate-patente">
             <option value="1">Subtenente</option>
-            <option value="2">Tenente+</option>
-            <option value="3">Coronel+</option>
-            <option value="4">Subfundador+</option>
+            <option value="2">Aspirante</option>
+            <option value="3">Tenente+</option>
+            <option value="4">Coronel+</option>
+            <option value="5">Subfundador+</option>
           </select>
           <label for="gate-senha">Senha da sua patente</label>
           <input id="gate-senha" type="password" placeholder="Digite a senha que você recebeu da liderança" autocomplete="off" />
@@ -141,7 +142,7 @@
           <button type="button" id="gate-trocar">Trocar patente</button>
         </div>
         <div class="cards" id="cards" hidden>
-          <button class="card" type="button" data-open="integracao" data-level="2">
+          <button class="card" type="button" data-open="integracao" data-level="3">
             <span class="sigla">INTEGRAÇÃO</span>
             <div class="nome">Integração Institucional</div>
             <div class="para">Aula de integração — para contratados, novos integrantes da PHS</div>
@@ -202,7 +203,7 @@
             </ul>
             <span class="go">Abrir a aula do SPI →</span>
           </button>
-          <button class="card" type="button" data-open="fg" data-level="2">
+          <button class="card" type="button" data-open="fg" data-level="3">
             <span class="sigla">F.G.</span>
             <div class="nome">Formação de Guias</div>
             <div class="para">Para Subtenentes — formar Guias para aplicar o A.F. e o T.C.</div>
@@ -216,7 +217,7 @@
             </ul>
             <span class="go">Abrir a aula da F.G. →</span>
           </button>
-          <button class="card" type="button" data-open="ta" data-level="3">
+          <button class="card" type="button" data-open="ta" data-level="4">
             <span class="sigla">T.A.</span>
             <div class="nome">Treinamento Avançado</div>
             <div class="para">Para Tenentes — aptos a assumir o C.B.</div>
@@ -1219,9 +1220,9 @@
           });
         });
         // trava por patente + senha
-        var niveis={integracao:2,af:1,tc:1,te:2,spi:2,fg:2,ta:3};
-        var nomesPatente={1:'Subtenente',2:'Tenente+',3:'Coronel+',4:'Subfundador+'};
-        var senhas={1:8178968069885621,2:3744145906293252,3:792884288224126,4:2459450239674612};
+        var niveis={integracao:3,af:1,tc:1,te:2,spi:2,fg:3,ta:4};
+        var nomesPatente={1:'Subtenente',2:'Aspirante',3:'Tenente+',4:'Coronel+',5:'Subfundador+'};
+        var senhas={1:8178968069885621,2:1486367513414488,3:3744145906293252,4:792884288224126,5:2459450239674612};
         var nivelLiberado=0;
         function cyrb53(str,seed){seed=seed||0;var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
         function aplicarNivel(nivel){
@@ -1242,7 +1243,7 @@
           var senha=document.getElementById('gate-senha').value.trim();
           if(cyrb53(senha)===senhas[nivel]){
             document.getElementById('gate-erro').style.display='none';
-            try{localStorage.setItem('phs-nivel2',String(nivel));}catch(e){}
+            try{localStorage.setItem('phs-nivel3',String(nivel));}catch(e){}
             aplicarNivel(nivel);
           }else{
             document.getElementById('gate-erro').style.display='block';
@@ -1252,15 +1253,15 @@
           if(e.key==='Enter') document.getElementById('gate-btn').click();
         });
         document.getElementById('gate-trocar').addEventListener('click',function(){
-          try{localStorage.removeItem('phs-nivel2');}catch(e){}
+          try{localStorage.removeItem('phs-nivel3');}catch(e){}
           document.getElementById('gate-senha').value='';
           aplicarNivel(0);
           if(location.hash) location.hash='';
           show(null);
         });
         try{
-          var salvo=parseInt(localStorage.getItem('phs-nivel2')||'0',10);
-          if(salvo>=1&&salvo<=4) aplicarNivel(salvo);
+          var salvo=parseInt(localStorage.getItem('phs-nivel3')||'0',10);
+          if(salvo>=1&&salvo<=5) aplicarNivel(salvo);
         }catch(e){}
       })();
     </script>
