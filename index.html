@@ -50,6 +50,13 @@
       .tag-inst{display:inline-block;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle;letter-spacing:.02em}
       .aviso{margin:14px 0 4px;background:var(--surface-2);border:1px solid var(--line);border-left:4px solid #d9a400;border-radius:12px;padding:12px 16px;color:var(--ink-soft);font-size:.97rem}
       .aviso strong{color:var(--ink)}
+      .gate{margin:16px 0 6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+      .gate label{display:block;font-weight:600;margin-bottom:6px;color:var(--ink)}
+      .gate select,.gate input{width:100%;box-sizing:border-box;padding:11px 12px;margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:1rem}
+      .gate button{width:100%;padding:12px;border:0;border-radius:9px;background:var(--btn);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+      .gate .erro{color:var(--red);font-weight:600;margin:10px 0 0;display:none}
+      .patente-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink-soft)}
+      .patente-bar button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
       .home-note{margin-top:18px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink-soft);font-size:.97rem}
       .home-note strong{color:var(--red)}
       /* Lesson view */
@@ -105,8 +112,25 @@
         <h1>Aulas para Instrutores</h1>
         <div class="aviso"><strong>Aviso:</strong> se o download não funcionar abrindo o link pelo WhatsApp, copie o link e abra no Safari ou no Google Chrome para baixar os arquivos por lá.</div>
         <p class="lead">Escolha a aula que você vai aplicar. Ao clicar, a aula abre completa aqui mesmo, com as falas prontas para ler e copiar — e o arquivo Word para baixar, se preferir.</p>
-        <div class="cards">
-          <button class="card" type="button" data-open="integracao">
+        <div class="gate" id="gate">
+          <label for="gate-patente">Sua patente</label>
+          <select id="gate-patente">
+            <option value="1">Praça ou Subtenente</option>
+            <option value="2">Aspirante</option>
+            <option value="3">Tenente</option>
+            <option value="4">Coronel ou acima</option>
+          </select>
+          <label for="gate-senha">Senha da sua patente</label>
+          <input id="gate-senha" type="password" placeholder="Digite a senha que você recebeu da liderança" autocomplete="off" />
+          <button type="button" id="gate-btn">Liberar minhas aulas</button>
+          <p class="erro" id="gate-erro">Senha incorreta para essa patente. Confira e tente de novo.</p>
+        </div>
+        <div class="patente-bar" id="patente-bar" hidden>
+          <span id="patente-atual"></span>
+          <button type="button" id="gate-trocar">Trocar patente</button>
+        </div>
+        <div class="cards" id="cards" hidden>
+          <button class="card" type="button" data-open="integracao" data-level="0">
             <span class="sigla">INTEGRAÇÃO</span>
             <div class="nome">Integração Institucional</div>
             <div class="para">Aula de integração — para contratados, novos integrantes da PHS</div>
@@ -118,7 +142,7 @@
             </ul>
             <span class="go">Abrir a aula de Integração →</span>
           </button>
-          <button class="card" type="button" data-open="af">
+          <button class="card" type="button" data-open="af" data-level="1">
             <span class="sigla">A.F.</span>
             <span class="tag-inst">com Seção dos Instrutores</span>
             <div class="nome">Treinamento para Soldado</div>
@@ -131,7 +155,7 @@
             </ul>
             <span class="go">Abrir a aula da A.F. →</span>
           </button>
-          <button class="card" type="button" data-open="tc">
+          <button class="card" type="button" data-open="tc" data-level="1">
             <span class="sigla">T.C.</span>
             <div class="nome">Treinamento para Cabos</div>
             <div class="para">Para Cabos — atuar no Setor de Operações</div>
@@ -143,7 +167,7 @@
             </ul>
             <span class="go">Abrir a aula do T.C. →</span>
           </button>
-          <button class="card" type="button" data-open="te">
+          <button class="card" type="button" data-open="te" data-level="2">
             <span class="sigla">T.E.</span>
             <div class="nome">Treinamento Específico</div>
             <div class="para">Para Sargentos — aptos a atuar no C.R. e no C.O.</div>
@@ -155,7 +179,7 @@
             </ul>
             <span class="go">Abrir a aula do T.E. →</span>
           </button>
-          <button class="card" type="button" data-open="spi">
+          <button class="card" type="button" data-open="spi" data-level="2">
             <span class="sigla">SPI</span>
             <div class="nome">SPI e Sistema de Pagamento</div>
             <div class="para">Para Sargentos — SPI e sistema de pagamento</div>
@@ -167,7 +191,7 @@
             </ul>
             <span class="go">Abrir a aula do SPI →</span>
           </button>
-          <button class="card" type="button" data-open="fg">
+          <button class="card" type="button" data-open="fg" data-level="3">
             <span class="sigla">F.G.</span>
             <div class="nome">Formação de Guias</div>
             <div class="para">Para Subtenentes — formar Guias para aplicar o A.F. e o T.C.</div>
@@ -181,7 +205,7 @@
             </ul>
             <span class="go">Abrir a aula da F.G. →</span>
           </button>
-          <button class="card" type="button" data-open="ta">
+          <button class="card" type="button" data-open="ta" data-level="4">
             <span class="sigla">T.A.</span>
             <div class="nome">Treinamento Avançado</div>
             <div class="para">Para Tenentes — aptos a assumir o C.B.</div>
@@ -1116,6 +1140,7 @@
         var home=document.getElementById('view-home');
         var views={integracao:document.getElementById('view-integracao'),af:document.getElementById('view-af'),tc:document.getElementById('view-tc'),te:document.getElementById('view-te'),spi:document.getElementById('view-spi'),fg:document.getElementById('view-fg'),ta:document.getElementById('view-ta')};
         function show(name){
+          if(name && niveis[name]>nivelLiberado){ name=null; if(location.hash) history.pushState(null,'',location.pathname+location.search); }
           home.hidden = !!name;
           views.integracao.hidden = name!=='integracao';
           views.af.hidden = name!=='af';
@@ -1182,6 +1207,49 @@
             setTimeout(function(){URL.revokeObjectURL(url);},4000);
           });
         });
+        // trava por patente + senha
+        var niveis={integracao:0,af:1,tc:1,te:2,spi:2,fg:3,ta:4};
+        var nomesPatente={1:'Praça ou Subtenente',2:'Aspirante',3:'Tenente',4:'Coronel ou acima'};
+        var senhas={1:8178968069885621,2:1486367513414488,3:3744145906293252,4:792884288224126};
+        var nivelLiberado=0;
+        function cyrb53(str,seed){seed=seed||0;var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+        function aplicarNivel(nivel){
+          nivelLiberado=nivel;
+          document.getElementById('gate').hidden=!!nivel;
+          document.getElementById('patente-bar').hidden=!nivel;
+          document.getElementById('cards').hidden=!nivel;
+          if(nivel){
+            document.getElementById('patente-atual').textContent='Patente: '+nomesPatente[nivel]+' — aulas liberadas para o seu nível.';
+            document.querySelectorAll('.card').forEach(function(c){
+              c.hidden=parseInt(c.getAttribute('data-level'),10)>nivel;
+            });
+          }
+        }
+        document.getElementById('gate-btn').addEventListener('click',function(){
+          var nivel=parseInt(document.getElementById('gate-patente').value,10);
+          var senha=document.getElementById('gate-senha').value.trim();
+          if(cyrb53(senha)===senhas[nivel]){
+            document.getElementById('gate-erro').style.display='none';
+            try{localStorage.setItem('phs-nivel',String(nivel));}catch(e){}
+            aplicarNivel(nivel);
+          }else{
+            document.getElementById('gate-erro').style.display='block';
+          }
+        });
+        document.getElementById('gate-senha').addEventListener('keydown',function(e){
+          if(e.key==='Enter') document.getElementById('gate-btn').click();
+        });
+        document.getElementById('gate-trocar').addEventListener('click',function(){
+          try{localStorage.removeItem('phs-nivel');}catch(e){}
+          document.getElementById('gate-senha').value='';
+          aplicarNivel(0);
+          if(location.hash) location.hash='';
+          show(null);
+        });
+        try{
+          var salvo=parseInt(localStorage.getItem('phs-nivel')||'0',10);
+          if(salvo>=1&&salvo<=4) aplicarNivel(salvo);
+        }catch(e){}
       })();
     </script>
   </body>
