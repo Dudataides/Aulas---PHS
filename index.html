@@ -1114,6 +1114,7 @@
         var views={integracao:document.getElementById('view-integracao'),af:document.getElementById('view-af'),tc:document.getElementById('view-tc'),te:document.getElementById('view-te'),spi:document.getElementById('view-spi'),fg:document.getElementById('view-fg'),ta:document.getElementById('view-ta')};
         function show(name){
           home.hidden = !!name;
+          views.integracao.hidden = name!=='integracao';
           views.af.hidden = name!=='af';
           views.tc.hidden = name!=='tc';
           views.te.hidden = name!=='te';
@@ -1124,7 +1125,7 @@
         }
         function fromHash(){
           var h=(location.hash||'').replace('#','');
-          show(h==='af'||h==='tc'||h==='te'||h==='spi'||h==='fg'||h==='ta'?h:null);
+          show(h==='integracao'||h==='af'||h==='tc'||h==='te'||h==='spi'||h==='fg'||h==='ta'?h:null);
         }
         document.querySelectorAll('[data-open]').forEach(function(b){
           b.addEventListener('click',function(){ location.hash=b.getAttribute('data-open'); });
@@ -1157,6 +1158,26 @@
             try{ document.execCommand('copy'); done(); }catch(err){ showToast('Não foi possível copiar'); }
             document.body.removeChild(ta);
           }
+        });
+        // download do Word via blob (data URI nao baixa no iPhone)
+        var filenames={integracao:'INTEGRAÇÃO INSTITUCIONAL.docx',af:'Treinamento_p_Soldado_Instrutores.docx',tc:'T.C - TREINAMENTO PARA CABOS.docx',te:'T.E - TREINAMENTO ESPECÍFICO.docx',spi:'TREINAMENTO - SPI E SISTEMA DE PAGAMENTO.docx',fg:'F.G - FORMAÇÃO DE GUIAS.docx',ta:'T.A - TREINAMENTO AVANÇADO.docx'};
+        document.querySelectorAll('.dl-btn').forEach(function(a){
+          a.addEventListener('click',function(e){
+            var href=a.getAttribute('href')||'';
+            if(href.indexOf('data:')!==0) return;
+            e.preventDefault();
+            var bin=atob(href.split(',')[1]);
+            var bytes=new Uint8Array(bin.length);
+            for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+            var blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+            var view=a.closest('[id^="view-"]');
+            var name=view?view.id.replace('view-',''):'';
+            var url=URL.createObjectURL(blob);
+            var link=document.createElement('a');
+            link.href=url; link.download=filenames[name]||'aula.docx';
+            document.body.appendChild(link); link.click(); document.body.removeChild(link);
+            setTimeout(function(){URL.revokeObjectURL(url);},4000);
+          });
         });
       })();
     </script>
