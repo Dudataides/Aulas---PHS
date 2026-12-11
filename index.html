@@ -125,9 +125,9 @@
           <label for="gate-patente">Sua patente</label>
           <select id="gate-patente">
             <option value="1">Subtenente</option>
-            <option value="2">Tenente</option>
-            <option value="3">Coronel</option>
-            <option value="4">Subfundador</option>
+            <option value="2">Tenente+</option>
+            <option value="3">Coronel+</option>
+            <option value="4">Subfundador+</option>
           </select>
           <label for="gate-senha">Senha da sua patente</label>
           <input id="gate-senha" type="password" placeholder="Digite a senha que você recebeu da liderança" autocomplete="off" />
@@ -1220,7 +1220,7 @@
         });
         // trava por patente + senha
         var niveis={integracao:2,af:1,tc:1,te:2,spi:2,fg:2,ta:3};
-        var nomesPatente={1:'Subtenente',2:'Tenente',3:'Coronel',4:'Subfundador'};
+        var nomesPatente={1:'Subtenente',2:'Tenente+',3:'Coronel+',4:'Subfundador+'};
         var senhas={1:8178968069885621,2:3744145906293252,3:792884288224126,4:2459450239674612};
         var nivelLiberado=0;
         function cyrb53(str,seed){seed=seed||0;var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
