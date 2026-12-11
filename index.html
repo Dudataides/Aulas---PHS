@@ -55,6 +55,7 @@
       .gate select,.gate input{width:100%;box-sizing:border-box;padding:11px 12px;margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:1rem}
       .gate button{width:100%;padding:12px;border:0;border-radius:9px;background:var(--btn);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
       .gate .erro{color:var(--red);font-weight:600;margin:10px 0 0;display:none}
+      .gate .aviso{color:var(--ink-soft);font-size:.93rem;margin:12px 0 0}
       .patente-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink-soft)}
       .patente-bar button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
       .home-note{margin-top:18px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink-soft);font-size:.97rem}
@@ -124,6 +125,7 @@
           <input id="gate-senha" type="password" placeholder="Digite a senha que você recebeu da liderança" autocomplete="off" />
           <button type="button" id="gate-btn">Liberar minhas aulas</button>
           <p class="erro" id="gate-erro">Senha incorreta para essa patente. Confira e tente de novo.</p>
+          <p class="aviso"><strong>Aviso:</strong> se você esquecer a senha, peça novamente à liderança da secretaria para acessar as suas aulas.</p>
         </div>
         <div class="patente-bar" id="patente-bar" hidden>
           <span id="patente-atual"></span>
